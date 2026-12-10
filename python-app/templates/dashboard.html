@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Home - 4U MY FRND{% endblock %}
+{% block content %}
+<style>
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes floatFast {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+  .animate-float-slow { animation: floatSlow 4s ease-in-out infinite; }
+  .animate-float-fast { animation: floatFast 3s ease-in-out infinite; }
+</style>
+
+<!-- Flipkart-style Floating Category Strip -->
+<div class="bg-white rounded-xl shadow-sm p-4 mb-6 grid grid-cols-3 sm:grid-cols-6 gap-3 text-center">
+  <a href="{{ url_for('chatbot') }}" class="group flex flex-col items-center p-2 rounded-lg hover:bg-blue-50 transition">
+    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md group-hover:-translate-y-1 transition-transform">🤖</div>
+    <span class="text-xs font-semibold mt-2 text-slate-700 group-hover:text-[#2874f0]">AI Chatbot</span>
+  </a>
+  <a href="{{ url_for('coding_lab') }}" class="group flex flex-col items-center p-2 rounded-lg hover:bg-emerald-50 transition">
+    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl shadow-md group-hover:-translate-y-1 transition-transform">💻</div>
+    <span class="text-xs font-semibold mt-2 text-slate-700 group-hover:text-emerald-600">Coding Lab</span>
+  </a>
+  <a href="{{ url_for('quizzes') }}" class="group flex flex-col items-center p-2 rounded-lg hover:bg-amber-50 transition">
+    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-xl shadow-md group-hover:-translate-y-1 transition-transform">🏆</div>
+    <span class="text-xs font-semibold mt-2 text-slate-700 group-hover:text-orange-600">Quizzes</span>
+  </a>
+  <a href="{{ url_for('ai_books') }}" class="group flex flex-col items-center p-2 rounded-lg hover:bg-sky-50 transition">
+    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sky-400 to-cyan-600 text-white flex items-center justify-center text-xl shadow-md group-hover:-translate-y-1 transition-transform">📚</div>
+    <span class="text-xs font-semibold mt-2 text-slate-700 group-hover:text-sky-600">AI Books</span>
+  </a>
+  <a href="{{ url_for('ai_tools') }}" class="group flex flex-col items-center p-2 rounded-lg hover:bg-purple-50 transition">
+    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white flex items-center justify-center text-xl shadow-md group-hover:-translate-y-1 transition-transform">⚡</div>
+    <span class="text-xs font-semibold mt-2 text-slate-700 group-hover:text-purple-600">AI Tools</span>
+  </a>
+  <a href="{{ url_for('create_website') }}" class="group flex flex-col items-center p-2 rounded-lg hover:bg-pink-50 transition">
+    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xl shadow-md group-hover:-translate-y-1 transition-transform">🎨</div>
+    <span class="text-xs font-semibold mt-2 text-slate-700 group-hover:text-pink-600">Web Builder</span>
+  </a>
+</div>
+
+<!-- Colorful Promotional Hero Banner with Floating AI Graphics -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-slate-900 p-6 sm:p-8 mb-6 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+  <div class="relative z-10">
+    <span class="inline-block bg-slate-900 text-yellow-300 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+      Welcome, {{ current_user.name }}!
+    </span>
+    <h1 class="text-2xl sm:text-4xl font-extrabold mb-2">Learn AI &amp; Python the Fun Way</h1>
+    <p class="text-slate-800 text-sm sm:text-base max-w-xl font-medium">
+      Your all-in-one learning hub with an AI Tutor, live Python Coding Lab, interactive Quizzes, and curated AI Books.
+    </p>
+    <div class="flex gap-3 mt-5">
+      <a href="{{ url_for('chatbot') }}" class="bg-slate-900 hover:bg-slate-800 text-yellow-300 font-bold px-5 py-2.5 rounded-lg shadow-md transition">
+        Ask AI Now
+      </a>
+      <a href="{{ url_for('coding_lab') }}" class="bg-white hover:bg-yellow-50 text-slate-900 font-bold px-5 py-2.5 rounded-lg shadow-md transition">
+        Run Python
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating AI Illustrations -->
+  <div class="relative z-10 flex items-center gap-4 shrink-0">
+    <div class="animate-float-slow bg-white/90 backdrop-blur rounded-2xl p-4 shadow-xl border border-yellow-200 text-center">
+      <div class="text-5xl mb-1">🤖</div>
+      <div class="text-[11px] font-bold text-slate-700">AI Tutor</div>
+    </div>
+    <div class="animate-float-fast bg-slate-900 text-yellow-300 rounded-2xl p-4 shadow-xl text-center" style="animation-delay: 0.6s;">
+      <div class="text-4xl mb-1">🧠</div>
+      <div class="text-[11px] font-bold">Neural Nets</div>
+    </div>
+    <div class="hidden md:block animate-float-slow bg-white/90 backdrop-blur rounded-2xl p-4 shadow-xl border border-yellow-200 text-center" style="animation-delay: 1.2s;">
+      <div class="text-4xl mb-1">🚀</div>
+      <div class="text-[11px] font-bold text-slate-700">Python Lab</div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Colorful Feature Cards -->
+<h2 class="text-lg font-bold text-slate-800 mb-3">Explore Learning Modules</h2>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+  <a href="{{ url_for('chatbot') }}" class="bg-white rounded-xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all border-t-4 border-[#2874f0] block">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-[#2874f0]">24/7 Tutor</span>
+      <span class="text-2xl">🤖</span>
+    </div>
+    <h3 class="text-lg font-bold text-slate-800 mb-1">AI Chatbot</h3>
+    <p class="text-sm text-slate-500">Ask any AI or Python question and get simple, clear explanations.</p>
+  </a>
+
+  <a href="{{ url_for('coding_lab') }}" class="bg-white rounded-xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all border-t-4 border-emerald-500 block">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Live Runner</span>
+      <span class="text-2xl">💻</span>
+    </div>
+    <h3 class="text-lg font-bold text-slate-800 mb-1">Python Coding Lab</h3>
+    <p class="text-sm text-slate-500">Write and execute Python code directly in your browser.</p>
+  </a>
+
+  <a href="{{ url_for('quizzes') }}" class="bg-white rounded-xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all border-t-4 border-amber-500 block">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">Practice</span>
+      <span class="text-2xl">🏆</span>
+    </div>
+    <h3 class="text-lg font-bold text-slate-800 mb-1">Quizzes</h3>
+    <p class="text-sm text-slate-500">Test your Python &amp; AI skills and save your scores.</p>
+  </a>
+
+  <a href="{{ url_for('ai_books') }}" class="bg-white rounded-xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all border-t-4 border-sky-500 block">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">Library</span>
+      <span class="text-2xl">📚</span>
+    </div>
+    <h3 class="text-lg font-bold text-slate-800 mb-1">AI Books</h3>
+    <p class="text-sm text-slate-500">Curated beginner-friendly books for Diploma AI students.</p>
+  </a>
+
+  <a href="{{ url_for('ai_tools') }}" class="bg-white rounded-xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all border-t-4 border-purple-500 block">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">Directory</span>
+      <span class="text-2xl">⚡</span>
+    </div>
+    <h3 class="text-lg font-bold text-slate-800 mb-1">AI Tools</h3>
+    <p class="text-sm text-slate-500">Discover essential AI &amp; Machine Learning tools.</p>
+  </a>
+
+  <a href="{{ url_for('create_website') }}" class="bg-white rounded-xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all border-t-4 border-pink-500 block">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700">Live Preview</span>
+      <span class="text-2xl">🎨</span>
+    </div>
+    <h3 class="text-lg font-bold text-slate-800 mb-1">Create Website</h3>
+    <p class="text-sm text-slate-500">Build and preview HTML/CSS pages in real time.</p>
+  </a>
+</div>
+
+<!-- Recent Quiz Scores -->
+<div class="bg-white rounded-xl shadow-md p-5">
+  <h2 class="text-lg font-bold text-slate-800 mb-3">Recent Quiz Scores</h2>
+  {% if recent_quizzes %}
+    <ul class="divide-y divide-slate-100 text-sm">
+      {% for q in recent_quizzes %}
+        <li class="py-2.5 flex justify-between items-center">
+          <span class="font-medium text-slate-700">{{ q.topic }}</span>
+          <span class="font-bold px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700">{{ q.score }} / {{ q.total }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-sm text-slate-500">No quizzes taken yet. <a href="{{ url_for('quizzes') }}" class="text-[#2874f0] font-semibold hover:underline">Take one now!</a></p>
+  {% endif %}
+</div>
+{% endblock %}

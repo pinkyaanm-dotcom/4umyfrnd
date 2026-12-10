@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Quizzes - 4U MY FRND{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Quizzes</h1>
+
+<div class="flex gap-2 mb-6">
+  {% for t in topics %}
+    <a href="{{ url_for('quizzes', topic=t) }}"
+       class="px-4 py-2 rounded-lg text-sm font-semibold border
+       {% if t == selected_topic %}bg-indigo-600 border-indigo-500 text-white{% else %}bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700{% endif %}">
+      {{ t }}
+    </a>
+  {% endfor %}
+</div>
+
+{% if result %}
+  <div class="mb-6 p-4 rounded-xl bg-emerald-950/60 border border-emerald-700 text-emerald-200">
+    You scored <strong>{{ result.score }} / {{ result.total }}</strong> on <strong>{{ result.topic }}</strong>!
+  </div>
+{% endif %}
+
+<form method="POST" class="space-y-6 bg-slate-900 border border-slate-800 rounded-xl p-6">
+  <input type="hidden" name="topic" value="{{ selected_topic }}" />
+  {% for q in questions %}
+    {% set q_idx = loop.index0 %}
+    <div>
+      <p class="font-semibold mb-2">{{ loop.index }}. {{ q.q }}</p>
+      <div class="space-y-2">
+        {% for opt in q.options %}
+          <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+            <input type="radio" name="q_{{ q_idx }}" value="{{ loop.index0 }}" required class="accent-indigo-500" />
+            <span>{{ opt }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+  <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2 rounded-lg font-semibold">Submit Quiz</button>
+</form>
+{% endblock %}

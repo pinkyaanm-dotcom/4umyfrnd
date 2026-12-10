@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Python Coding Lab - 4U MY FRND{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Python Coding Lab</h1>
+<div class="grid md:grid-cols-2 gap-4">
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col">
+    <div class="flex justify-between items-center mb-2">
+      <span class="text-sm font-semibold text-slate-300">main.py</span>
+      <button id="run-btn" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-1.5 rounded text-sm font-semibold">Run Code</button>
+    </div>
+    <textarea id="code-editor" rows="14" class="w-full bg-slate-950 border border-slate-800 rounded p-3 font-mono text-sm text-emerald-300 focus:outline-none">print("Hello from 4U MY FRND Python Lab!")
+for i in range(1, 6):
+    print(f"Square of {i} is {i*i}")</textarea>
+  </div>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col">
+    <span class="text-sm font-semibold text-slate-300 mb-2">Output</span>
+    <pre id="output-box" class="flex-1 bg-slate-950 border border-slate-800 rounded p-3 font-mono text-sm text-slate-200 whitespace-pre-wrap overflow-auto">Click "Run Code" to see output...</pre>
+  </div>
+</div>
+
+<script>
+document.getElementById('run-btn').addEventListener('click', async () => {
+  const code = document.getElementById('code-editor').value;
+  const out = document.getElementById('output-box');
+  out.textContent = 'Running...';
+  try {
+    const res = await fetch('/api/run-python', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code })
+    });
+    const data = await res.json();
+    out.textContent = data.output || data.error || 'No output.';
+  } catch (err) {
+    out.textContent = 'Error running code.';
+  }
+});
+</script>
+{% endblock %}

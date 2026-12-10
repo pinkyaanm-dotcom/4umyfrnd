@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Create Website - 4U MY FRND{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Create Website (Live HTML Preview)</h1>
+<div class="grid md:grid-cols-2 gap-4">
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col">
+    <span class="text-sm font-semibold mb-2">HTML / CSS Code</span>
+    <textarea id="html-input" rows="15" class="w-full bg-slate-950 border border-slate-800 rounded p-3 font-mono text-sm text-pink-300 focus:outline-none"><div style="font-family: sans-serif; padding: 20px; text-align: center;">
+  <h1 style="color: #4f46e5;">Hello World!</h1>
+  <p>This is my first webpage built in 4U MY FRND.</p>
+</div></textarea>
+  </div>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col">
+    <span class="text-sm font-semibold mb-2">Live Preview</span>
+    <iframe id="preview" class="flex-1 bg-white rounded border border-slate-800 min-h-[300px]"></iframe>
+  </div>
+</div>
+<script>
+const input = document.getElementById('html-input');
+const preview = document.getElementById('preview');
+function updatePreview() { preview.srcdoc = input.value; }
+input.addEventListener('input', updatePreview);
+updatePreview();
+</script>
+{% endblock %}

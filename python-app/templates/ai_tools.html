@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}AI Tools - 4U MY FRND{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">AI Tools Directory</h1>
+<div class="grid md:grid-cols-2 gap-4">
+  {% for tool in tools %}
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+      <span class="text-xs px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800">{{ tool.category }}</span>
+      <h2 class="text-lg font-semibold mt-2">{{ tool.name }}</h2>
+      <p class="text-sm text-slate-300 mt-1">{{ tool.desc }}</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
